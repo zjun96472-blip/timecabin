@@ -1,0 +1,145 @@
+@import "./panels.css";
+:root{--night:#090d14;--brass:#e7c389;--paper:#f9ead0;--line:#ebc27e47;--serif:"STSong","SimSun",serif;--mono:Georgia,"Microsoft YaHei",sans-serif;--muted:#c6c2b8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);font:14px "Microsoft YaHei",sans-serif;background:var(--night);overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:color .2s,background .2s}
+button:disabled{opacity:.32;cursor:default}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+[hidden]{display:none!important}
+.world-app,#worldCanvas,.world-hud{position:absolute;inset:0;touch-action:none}
+.world-app{overflow:clip}
+#worldCanvas{display:block;cursor:grab}
+.world-hud{pointer-events:none;background:linear-gradient(#060914a8,transparent 17%,transparent 80%,#080710bd),radial-gradient(ellipse,transparent 54%,#08051935)}
+.world-hud button,.time-dock{pointer-events:auto}
+svg{stroke:currentColor;fill:none;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round}
+button svg{height:20px;width:20px}
+.hud-header,.hud-actions,.brand-lockup,.time-controls{display:flex;align-items:center;gap:12px}
+.hud-header{position:absolute;inset:25px 32px auto;justify-content:space-between;text-shadow:0 1px 8px #000}
+.brand-lockup svg{stroke-width:1;color:var(--brass)}
+h1{font:600 25px var(--serif);letter-spacing:.2em;margin:0}
+.brand-lockup p{margin:4px 0 0;color:var(--brass);font-size:11px;letter-spacing:.54em}
+.hud-actions button,.new-memory button{height:40px;border:1px solid #ecc58470;background:#14111bc7;border-radius:24px;padding:0 19px;letter-spacing:.08em;backdrop-filter:blur(9px)}
+.hud-actions button:not(.enter-button){width:40px;padding:0}
+.hud-actions button:hover,.new-memory button:hover,#marks[aria-pressed=true]{background:#6f4533}
+.new-memory,.controls-hint,.time-dock{position:absolute;bottom:30px}
+.new-memory{left:32px}
+.new-memory button{background:#f6dfb9;color:#361d14;font-weight:600}
+.new-memory button:hover{color:white}
+.controls-hint{right:32px;font-size:12px;bottom:40px;letter-spacing:.1em;text-shadow:0 1px 5px black}
+.time-dock{left:50%;transform:translateX(-50%);width:244px;bottom:20px;text-align:center}
+.time-controls{justify-content:center;gap:9px}
+.time-controls button{height:36px;width:36px}
+.time-controls button:hover{color:#ffce70}
+#timeReadout{font:21px Georgia;letter-spacing:.13em;text-shadow:0 2px 6px black}
+#timeSlider{display:block;width:100%;margin:0;height:20px;appearance:none;background:linear-gradient(#ffdf9f9c,#ffdf9f9c) center/100% 1px no-repeat;cursor:pointer;accent-color:var(--brass)}
+#timeSlider::-webkit-slider-thumb{appearance:none;width:11px;height:11px;transform:rotate(45deg);background:var(--paper);box-shadow:0 0 10px #ffc97f}
+#pins button,#objectPrompt{position:absolute;transform:translate(-50%,-50%);padding:8px 14px;white-space:nowrap;border-radius:22px;background:#13131adc;border:1px solid #efce97a3;font-size:13px}
+#pins button:before{content:'';width:7px;height:7px;background:var(--brass);transform:rotate(45deg);margin-right:9px}
+#objectPrompt{left:50%;top:57%}
+#crosshair{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;box-shadow:0 0 2px 1px #111;background:var(--paper)}
+.detail-panel{width:min(340px,34vw);top:100px;bottom:98px;border-radius:14px;background:#121620e8;backdrop-filter:blur(18px);scrollbar-width:thin}
+.panel-body{padding-top:22px}
+.panel-body p{white-space:pre-wrap;overflow-wrap:anywhere;color:#e2d8c8}
+.panel-body h3{margin:12px 0}
+.panel-meta label{color:#b3b4bf}
+.panel-action,.capture-card,.capture-footer button{border-radius:8px}
+.toast{bottom:110px;pointer-events:none;border-radius:30px}
+.focus .controls-hint,.focus #pins,.focus #objectPrompt,.walk #pins,.walk .new-memory,.walk .time-dock,.walk #reset,.walk #marks{display:none}
+@media(max-width:820px){.controls-hint{display:none}.hud-header{inset:15px 15px auto}.new-memory{left:16px;bottom:18px}.time-dock{left:auto;right:16px;transform:none;width:min(185px,48vw);bottom:10px}.hud-actions{gap:5px}.hud-actions button,.new-memory button{font-size:12px;padding:0 10px}.brand-lockup{gap:5px}h1{font-size:18px}.brand-lockup svg{width:28px}.brand-lockup p{font-size:9px}.detail-panel{width:calc(100% - 28px);left:14px;top:51%;bottom:78px;padding:16px}.panel-top h2{font-size:21px}#timeReadout{font-size:15px}.time-controls{gap:0}.panel-top{padding-bottom:10px}.panel-body{padding-top:12px}.toast{bottom:75px}}
+.sky-dial{display:flex;align-items:center;border:1px solid #ecc58470;border-radius:28px;background:#14111bd6;backdrop-filter:blur(10px);height:40px;overflow:hidden}
+.sky-dial button#weatherToggle,.sky-dial button#ambience{background:none;backdrop-filter:none;border:0;border-radius:0;height:100%}
+.sky-dial button#ambience{width:auto;gap:7px;padding:0 13px 0 10px;font:16px Georgia;font-variant-numeric:tabular-nums;letter-spacing:.035em}
+.sky-dial #ambience svg{width:14px}
+.sky-dial button#weatherToggle{color:var(--brass);width:44px;border-right:1px solid #ecc58440}
+.sky-dial button#weatherToggle:hover,.sky-dial button#ambience:hover,.sky-dial button#ambience[aria-expanded=true]{background:#774e36}
+#weatherToggle[aria-pressed=true] .fair-icon,#weatherToggle[aria-pressed=false] .rain-icon,.walk .sky-dial,.walk #climate{display:none}
+#climate{z-index:34;position:absolute;right:32px;top:82px;pointer-events:auto;background:linear-gradient(145deg,#252531f5,#12131ef2);padding:19px 20px;width:min(322px,94vw);border:1px solid var(--line);box-shadow:0 12px 50px #09061377;border-radius:15px;backdrop-filter:blur(16px)}
+.climate-title,.living-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#sound{margin:14px 0 0;border-top:1px solid var(--line);width:100%;padding:15px 3px 1px;justify-content:space-between;font-size:13px}
+#sound small,#soundState{color:var(--muted);font-size:12px}
+#sound[aria-pressed=true] #soundState{color:var(--brass)}
+#climate{max-height:calc(100dvh - 94px);overflow:auto;touch-action:pan-y}
+.climate-title strong{font:18px var(--serif);letter-spacing:.12em}
+#period,#spread,#songName{color:var(--brass);font-size:13px;letter-spacing:.04em}
+#hour{margin:24px 0 18px;display:block;width:100%;appearance:none;border-radius:6px;height:6px;background:linear-gradient(90deg,#424579,#ab7282 23%,#ffc781 29%,#87d4f1 50%,#e8aa67 70%,#934d6e 79%,#424579);cursor:pointer;accent-color:#f7dfb4}
+#hour::-webkit-slider-thumb{appearance:none;border-radius:50%;width:14px;height:14px;background:#fff4d8;box-shadow:0 0 12px #ffcc8e}
+.living-row button{font-size:13px;letter-spacing:.03em;min-height:34px;white-space:nowrap}
+.phases button,.options button,.book-nav button{flex:1;border:1px solid transparent;background:#eee2ff09;border-radius:7px}
+.living-row button[aria-pressed=true],.living-row button:hover:enabled{background:#da9a4826;border-color:#e1b5756b;color:#ffe0a8}
+#living{margin-bottom:18px}
+#songName{overflow-wrap:anywhere;margin-bottom:13px}
+#living .panel-action{flex:1}
+#living small{display:block;color:var(--muted);margin-top:10px}
+.book-nav output{padding:0 8px;font:15px Georgia}
+.book-nav button{border-color:var(--line)}
+@media(max-width:820px){
+  #climate{right:3vw;top:64px}
+  .sky-dial{height:35px}
+  .sky-dial button#ambience{font-size:13px;padding:0 8px;gap:2px}
+  .sky-dial button#weatherToggle{width:32px}
+  .sky-dial #ambience svg{display:none}
+  .hud-actions button:not(.enter-button){height:35px;width:33px}
+  .hud-header{left:10px;right:10px}
+  .hud-actions{gap:4px}
+  #climate .living-row button{padding:0 4px}
+}
+@media(max-width:410px){
+  .brand-lockup svg{display:none}
+  .brand-lockup h1{font-size:16px;letter-spacing:.13em}
+  .hud-actions .enter-button{height:35px;padding:0 7px}
+}
+@media(max-width:353px){.brand-lockup{display:none}.hud-header{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}*:not(#awaken *){animation:none!important}}
+@media(max-width:820px){
+  #pins{display:flex;position:absolute;left:10px;right:10px;top:80px;gap:6px;justify-content:center;flex-wrap:wrap}
+  #pins button{position:static;transform:none;font-size:12px;padding:8px 11px}
+  #pins button:before{width:5px;height:5px;margin-right:6px}
+  body.focus #pins,body.walk #pins{display:none}
+}
+
+#weatherToggle .cloud-icon,#weatherToggle .snow-icon,#weatherToggle[data-sky="cloud"] .fair-icon,#weatherToggle[data-sky="snow"] .fair-icon{display:none}
+#weatherToggle[data-sky="cloud"] .cloud-icon,#weatherToggle[data-sky="snow"] .snow-icon{display:block}
+#localWeather,#pastWeather{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.forecast-heading{font:16px var(--serif);letter-spacing:.09em;margin-bottom:8px}
+.forecast-heading button,#cityForm button{font:12px "Microsoft YaHei",sans-serif;color:var(--brass);min-height:24px;padding:0 3px}
+#weatherStatus,#cityResults,#pastWeather{font-size:12px;line-height:1.65;color:var(--muted);overflow-wrap:anywhere}
+#weatherStatus:not(:empty){margin-bottom:9px}
+#localWeather small{display:block;margin-top:9px;color:var(--muted);font-size:11px;line-height:1.6}
+#localWeather a{color:inherit;text-underline-offset:2px}
+#locateWeather svg{height:16px;width:16px;margin-right:4px}
+#cityForm{margin:10px 0 4px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#0002}
+#weatherCity{min-width:0;flex:1;background:none;border:0;padding:9px 0;font-size:14px}
+#cityResults button{width:100%;padding:7px 4px;justify-content:flex-start;text-align:left;border-bottom:1px solid #ffffff14}
+#cityResults button:hover{color:var(--brass);background:#fff1}
+#climate{overscroll-behavior:contain;scrollbar-width:thin}
+
+.wall-links{margin-top:12px;color:var(--brass)}
+.wall-links button{min-height:35px}
+#weatherStatus:not(:empty){font-size:13px;color:#ffe2af}
+#wallBack{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:#16151be6;color:var(--brass);border:1px solid var(--line);border-radius:25px;padding:9px 22px;z-index:5}
+body:has(#wallBack:not([hidden])) :is(.new-memory,.portal-bar){display:none}
+
+.new-memory :is(#invite,#tourGuide){gap:7px;color:#ffe5b4;background:#18141de3;border:1px solid #e7c3898a;font-weight:400;padding:0 15px}
+.new-memory :is(#invite,#tourGuide):hover{background:#684632}
+:is(#invite,#tourGuide) svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linejoin:round}
+:is(#invitation,#guide){margin:auto;width:min(410px,92vw);max-height:90dvh;border:1px solid #d8a86980;border-radius:18px;padding:26px 27px 20px;color:var(--paper);background:radial-gradient(ellipse at 50% 0,#56372888,transparent 70%),linear-gradient(150deg,#231f24,#101620);box-shadow:0 20px 90px #03030aaa;touch-action:pan-y}
+:is(#invitation,#guide)::backdrop{background:#0708118f;backdrop-filter:blur(5px)}
+:is(#invitation,#guide) h2{text-align:center;font:25px var(--serif);letter-spacing:.09em;margin:8px 0 12px}
+:is(#invitation,#guide) p{font-size:14px;line-height:1.85;color:#ddcfc0;margin:0 0 18px}
+.invite-close{position:absolute;right:8px;top:7px;width:38px;height:38px;font-size:23px;color:#e7d1ad}
+.invite-ornament{display:flex;justify-content:center;align-items:center;gap:12px;color:var(--brass);font-size:23px}
+.invite-ornament:before,.invite-ornament:after{content:"";width:80px;height:1px;background:linear-gradient(90deg,transparent,#c69455)}
+.invite-ornament:after{transform:rotate(180deg)}
+#tourUrl{display:block;width:100%;padding:13px 10px;border:1px solid var(--line);background:#0c0a103d;border-radius:8px;font-size:14px;color:#f3d796}
+.invite-row,#tourStops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.invite-row a,#tourStops button,#copyTour,#tourTime{display:flex;justify-content:center;align-items:center;text-decoration:none;background:#ffdfae0b;min-height:42px;border:1px solid var(--line);color:#ffe4ba;border-radius:9px;letter-spacing:.05em}
+#copyTour,#tourTime{color:#362114;background:linear-gradient(115deg,#ffe8bf,#eac184)}
+#tourStops button:last-child{grid-column:span 2}
+#tourTime{width:100%;margin:12px 0 4px}
+#copyResult{display:block;text-align:center;color:var(--brass);font-size:13px;min-height:18px;margin-top:11px}
+#tourStops button:hover,.invite-row a:hover{background:#a87b4938}
+@media(max-width:1200px){.new-memory #invite{width:40px;padding:0}#invite span{display:none}}
+@media(max-width:600px){.new-memory #invite{position:absolute;left:0;bottom:50px}.new-memory #tourGuide{padding:0 10px}}
+@media(max-width:390px){body:has(#present:not([hidden])) .new-memory{bottom:70px}}
+

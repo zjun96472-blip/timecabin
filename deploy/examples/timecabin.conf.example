@@ -1,0 +1,59 @@
+server {
+    listen 80;
+    server_name cabin.example.com;
+    location ^~ /.well-known/acme-challenge/ { root /var/www/html; }
+    location / { return 308 https://cabin.example.com$request_uri; }
+}
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name cabin.example.com;
+    ssl_certificate /etc/letsencrypt/live/timecabin/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/timecabin/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    if ($host != "cabin.example.com") { return 421; }
+    client_max_body_size 258m;
+    client_body_timeout 180s;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header X-Robots-Tag noindex always;
+    gzip on;
+    gzip_vary on;
+    gzip_types text/css application/javascript text/javascript model/gltf-binary;
+    location = / { rewrite ^ /index.html last; }
+    location = /index.html {
+        root /opt/timecabin/web/current;
+        gzip_static on;
+        expires -1;
+    }
+    location ~ "^/static/[a-z]+-[A-Z0-9]{8}\\.(js|css)$" {
+        root /opt/timecabin/web;
+        gzip_static on;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy no-referrer always;
+        add_header X-Robots-Tag noindex always;
+    }
+    location = /assets/study.glb {
+        root /opt/timecabin/current;
+        gzip_static on;
+        default_type model/gltf-binary;
+        expires 7d;
+    }
+    location = /vendor/engine.js {
+        root /opt/timecabin/current;
+        gzip_static on;
+        expires 1d;
+    }
+    location / {
+        proxy_pass http://127.0.0.1:4173;
+        proxy_http_version 1.1;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_read_timeout 600s;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header Connection "";
+    }
+}

@@ -1,0 +1,6 @@
+* -text
+*.jpg binary
+*.woff2 binary
+*.glb binary
+*.blend binary
+*.cmd text eol=crlf

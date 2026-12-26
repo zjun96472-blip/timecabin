@@ -1,0 +1,80 @@
+.new-memory{display:flex;gap:9px;align-items:center}
+.new-memory #talk{gap:9px;padding:0 16px;color:#392315;background:linear-gradient(115deg,#ffe8bf,#eac184);box-shadow:0 3px 18px #0c080952}
+.new-memory #newMemory{gap:4px;border:1px solid #dfbf8d80;color:#ffebcd;background:#19151bcc;font-weight:400;padding:0 14px}
+.new-memory #talk:hover,.new-memory #newMemory:hover{background:#77482f;color:white}
+#talkRoom{position:fixed;width:min(462px,94vw);height:min(800px,calc(100dvh - 54px));max-height:none;max-width:none;inset:0 30px 0 auto;margin:auto 0;padding:0 22px;background:radial-gradient(ellipse at 0 0,#45322a80,transparent 43%),linear-gradient(150deg,#1e2028f7,#0e121cf7 82%);color:var(--paper);border:1px solid #eac58659;border-radius:22px;box-shadow:0 18px 85px #09060c98;backdrop-filter:blur(24px);font:16px/1.7 "Microsoft YaHei","PingFang SC",sans-serif;overflow:hidden}
+#talkRoom[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+#talkRoom::backdrop{background:linear-gradient(90deg,#08071324,#0808164f)}
+#talkRoom button:disabled{opacity:.42}
+#talkRoom button:enabled:hover{color:#ffcc7c}
+#talkRoom button:focus-visible{outline:2px solid var(--brass)}
+.talk-top,.chat-date,.say,.talk-bar,.draft-top,.draft-actions,#voices{display:flex;align-items:center;gap:10px}
+.talk-top{padding:20px 0 15px;gap:14px}
+.lamp{width:52px;height:52px;color:#f6bf71;filter:drop-shadow(0 0 13px #ffab4029)}
+.talk-top h2{font:600 23px var(--serif);letter-spacing:.15em;margin:0}
+.talk-top small{color:#d3c2aa;font-size:12px}
+#endTalk{font-size:26px;color:#cfc4b7;margin-left:auto;padding:3px 6px}
+.chat-date{justify-content:center;border-top:1px solid #ebc27e33;border-bottom:1px solid #ebc27e22;min-height:42px;color:var(--brass)}
+.chat-date label{display:block;position:relative;font:14px Georgia,"Microsoft YaHei",sans-serif;letter-spacing:.07em}
+#chatDate{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#chatDate::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.chat-date button{font:21px Georgia;padding:4px 10px}
+.chat-date #goToday{font:13px "Microsoft YaHei";border:1px solid var(--line);border-radius:16px}
+#exchange,#writing{min-height:0;display:flex;flex-direction:column;position:relative}
+#messages{overflow:auto;overscroll-behavior:contain;scrollbar-color:#a287634e transparent;scrollbar-width:thin;flex:1;padding:18px 5px 8px 0;overflow-anchor:none}
+.line{margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}
+.bubble{border-radius:5px 17px 17px 17px;background:#fbefd50d;border:1px solid #ebdabb12;padding:11px 15px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:91%;line-height:1.8;color:#f4ebde}
+.welcome .bubble{border-color:#dfb97e29;background:#c1995912}
+.user{justify-content:flex-end}
+.user .bubble{background:#614331b0;border-color:#dbb37740;border-radius:17px 5px 17px 17px;color:#fff0d9}
+.line button{font-size:12px;color:#b8afab}
+.user .exclude{margin-left:50%;white-space:nowrap;padding:2px 0}
+.user .exclude[aria-pressed=true],.line .retry{color:var(--brass)}
+.thinking .bubble{font-size:14px;color:#ddc392}
+#toEnd{position:absolute;bottom:157px;right:12px;font-size:13px;padding:5px 12px;background:#33271f;border:1px solid var(--line);border-radius:24px}
+.talk-bar{justify-content:space-between;margin:10px 0}
+#makeDraft,#viewDraft,#regenerate,.draft-top button,#voices button{font-size:14px;color:#efd4a9;border-radius:20px;padding:5px 11px}
+#makeDraft,#regenerate{border:1px solid #ddb07057;background:#cf985317}
+.say{position:relative;align-items:flex-end;background:#080a1273;border:1px solid #e4c19366;padding:10px 10px 10px 15px;border-radius:17px}
+.say:focus-within{border-color:#f5c87cbe}
+#sayIt{background:none;border:0;resize:none;width:100%;outline:none;line-height:1.65;padding:2px 0;scrollbar-width:thin}
+#sayIt::placeholder{color:#b5afad}
+#sendIt,#storeDiary,#replaceDraft{background:#f4d39e;color:#352012!important;border-radius:24px;padding:8px 16px;font-size:14px;font-weight:600}
+#sendIt{width:37px;height:37px;padding:0;flex:none}
+#sendIt:enabled:hover,#storeDiary:enabled:hover,#replaceDraft:enabled:hover{background:#ffe8c3}
+#chatInfo{color:#b3acaa;text-align:center;font-size:12px;min-height:39px;padding:9px 0}
+#chatInfo.notice,#chatInfo.waiting{color:#f2cb94}
+.draft-top,.draft-actions{justify-content:space-between}
+.draft-top{margin:14px 0 10px}
+.draft-top button{padding-left:0}
+.draft-top strong{font:20px var(--serif);letter-spacing:.08em}
+#voices{gap:6px;margin-bottom:15px}
+#voices button{font-size:13px;flex:1;padding:5px 0;border:1px solid #eee2db1a}
+#voices button[aria-pressed=true]{background:#e3b56922;border-color:#ebbf8269}
+#paperText{color:#462e23;font:19px/36px KaiTi,"STKaiti","STSong",serif;letter-spacing:.035em;resize:none;flex:1;min-height:85px;padding:15px 20px;border:0;border-radius:5px 14px 14px 5px;background:repeating-linear-gradient(transparent 0 35px,#9c654638 35px 36px) 0 14px local,linear-gradient(90deg,#d2ae81,#feeacf 5%,#f6dfba);box-shadow:inset 0 0 38px #a7682940;scrollbar-color:#9b663b99 transparent;scrollbar-width:thin}
+#draftHint{font-size:13px;color:#d1bfa8;margin:11px 0 15px}
+#confirmDraft{position:absolute;inset:0;background:#10121df7;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:28px}
+#confirmDraft p{font-size:20px;margin:0}
+#confirmDraft small{max-width:295px;text-align:center;color:#d6c4a9}
+#confirmDraft button{font-size:14px;margin:5px}
+@media(max-width:970px){.new-memory #newMemory span{display:none}.new-memory #newMemory{width:40px;padding:0}}
+@media(max-width:820px){
+  .new-memory{gap:5px;left:10px}.new-memory #talk{gap:4px;padding:0 9px}.new-memory #talk svg{width:17px}
+  .portal-bar{right:10px}
+  .portal-bar:has(#present:not([hidden])) #portal span{display:none}
+  #talkRoom{inset:0;margin:auto;height:96dvh;padding:0 16px}
+  .talk-top{padding:12px 0}.lamp{width:44px;height:44px}.talk-top h2{font-size:20px}
+  .bubble{padding:9px 12px}.line{margin-bottom:11px}
+  .user .exclude{margin-left:35%}
+}
+@media(max-height:540px){
+  #talkRoom{height:98dvh;overflow:auto}
+  .talk-top{padding:4px 0}.talk-top small,.lamp{display:none}
+  .chat-date{min-height:30px}#chatInfo{min-height:25px;padding:2px}
+  .talk-bar,.draft-top{margin:3px 0}.say{padding:5px 10px}
+  #sayIt{height:36px}#voices{margin-bottom:6px}#draftHint{margin:3px 0}
+}
+#originals{font-size:13px;color:#efce9b;margin-bottom:9px}
+#originals summary{cursor:pointer;padding:1px 3px;list-style-position:inside}
+#originalText{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:15dvh;font-size:15px;line-height:1.7;padding:9px 10px;margin-top:4px;border-radius:9px;background:#ffffff0b;color:#f5ebda}
+#confirmDraft{z-index:3}

@@ -1,0 +1,46 @@
+#openMemory{margin-left:auto;display:flex;gap:5px;padding:5px 11px;border:1px solid #dba56858;background:#dba56813;border-radius:22px;color:#f3ce92;font-size:13px;white-space:nowrap}
+#openMemory svg{width:17px;height:17px}
+#openMemory.paused{border-style:dashed;color:#b5b2be}
+#endTalk{margin-left:0}
+.user .exclude{margin:0;padding:2px 1px}
+.line.user button{white-space:nowrap}
+.line.user:before{content:none}
+.line.user .bubble{margin-left:9%}
+.line.user .to-remember,.line.user .memorized,.line.assistant .recalled{padding:2px 4px}
+.line.user .memorized,.line.assistant .recalled{color:#e2bf81}
+.line.assistant .recalled{flex-basis:100%;justify-content:flex-start}
+#talkRoom.show-notebook>:not(.talk-top,#memoryBook){display:none!important}
+#talkRoom.show-notebook{grid-template-rows:auto minmax(0,1fr)}
+#memoryBook{border-top:1px solid #e1b86e44;display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr) auto;gap:12px;padding-top:13px;min-height:0;font-size:14px}
+.memo-head,.memo-mode,.kept>div,#memoTabs{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.memo-head button{padding:4px 0;color:#efd5a6}
+.memo-head h3{font:20px var(--serif);letter-spacing:.07em;margin:0}
+.memo-mode{background:#e6c0880d;border:1px solid #f1b2692e;padding:12px 14px;border-radius:12px;gap:10px}
+.memo-mode strong{font-size:15px;font-weight:500}
+.memo-mode small{display:block;color:#c6bcb2;margin-top:3px;font-size:12px}
+#memorySwitch{flex:none;background:#534e52;width:40px;padding:3px;justify-content:flex-start;border-radius:13px}
+#memorySwitch i{width:17px;height:17px;border-radius:50%;background:#eee0d5;transition:transform .22s}
+#memorySwitch[aria-checked=true]{background:#e2b673}
+#memorySwitch[aria-checked=true] i{background:#482f20;transform:translateX(17px)}
+#memoQuery,.kept textarea{border-radius:10px;border:1px solid #eed19545;background:#0e111b80;padding:10px 13px;line-height:1.6;font-size:15px;width:100%}
+#memoTabs{justify-content:flex-start;flex-wrap:wrap;gap:3px}
+#memoTabs button{color:#c4bab2;border:1px solid transparent;padding:3px 8px;border-radius:20px;font-size:13px}
+#memoTabs button[aria-pressed=true]{background:#c2945520;color:var(--brass);border-color:#e0b26844}
+#memoList{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b79d6955 transparent;padding-right:4px}
+.kept{border-radius:12px;border:1px solid #fee1b21c;background:linear-gradient(115deg,#fff5dc0e,#f4e3bf05);padding:13px 15px;margin-bottom:11px}
+.kept>div:first-child{font-size:12px;color:var(--brass)}
+.kept>div:last-child{justify-content:flex-end;color:#cfbeb1}
+.kept p{margin:7px 0 9px;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.kept textarea{margin:9px auto;min-height:98px;resize:vertical}
+.kept button{padding:1px 3px;font-size:12px}
+.kept>div:last-child button+button{margin-left:10px}
+#memoFooter,.empty-memo{color:#c5b6a8;line-height:1.65;text-align:center;font-size:12px;padding:0 0 14px}
+.empty-memo{font-size:15px;padding:30px}
+@media(max-width:480px){
+  .talk-top{gap:8px}.talk-top small{font-size:11px}
+  #openMemory{padding:5px 7px}
+  #memoTabs button{font-size:12px;padding:3px 6px}
+  #memoryBook{gap:9px}
+}
+@media(max-width:375px){.talk-top small{font-size:10px}#openMemory svg{display:none}.talk-top .lamp{width:35px;height:35px}}
+@media(max-height:540px){#memoryBook{gap:5px;padding-top:4px}.memo-mode{padding:5px 10px}.memo-mode small{display:none}#memoFooter{padding-bottom:3px}#memoQuery{padding:4px 10px}}

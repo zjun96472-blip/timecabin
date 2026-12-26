@@ -1,0 +1,106 @@
+.portal-bar{position:absolute;bottom:29px;left:50%;transform:translateX(-50%);display:flex;gap:9px;white-space:nowrap;align-items:center}
+.portal-bar button,.sky-nav button,.sky-nav label{display:flex;gap:10px;align-items:center;justify-content:center;height:41px;padding:0 17px;background:#10121cce;border:1px solid #e6bc795e;backdrop-filter:blur(9px);border-radius:24px;letter-spacing:.09em}
+#portal{padding:0 23px;background:linear-gradient(130deg,#463128ed,#211926f2);border-color:#ffd08e9c;box-shadow:0 0 22px #f0bd7621,inset 0 0 11px #ffd2961c;font-family:var(--serif);font-size:16px;letter-spacing:.16em}
+#portal svg{color:var(--brass);width:23px;height:23px}
+.portal-bar:before,.portal-bar:after{content:"";position:absolute;width:58px;height:1px;right:calc(100% + 12px);background:linear-gradient(to right,transparent,#edc089)}
+.portal-bar:after{left:calc(100% + 12px);transform:rotate(180deg)}
+.portal-bar button:hover,#portal:hover,.sky-nav button:hover,.sky-nav label:hover{background:#60412f}
+#present{font-size:13px}
+.in-space .world-hud,.in-space .detail-panel,.in-space .toast,.walk .portal-bar{display:none}
+#chronicle{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#020510ad 0%,transparent 17%,transparent 59%,#020612aa 79%,#020410f2),radial-gradient(ellipse,transparent 55%,#0408195e);color:#faecd7;user-select:none}
+#chronicle button,#chronicle input,#chronicle label{pointer-events:auto}
+.star-header{position:absolute;left:32px;right:32px;top:26px;display:flex;align-items:center;justify-content:space-between;z-index:4}
+#epochIndex{font:13px Georgia;letter-spacing:.18em}
+.sky-nav{display:flex;align-items:center;gap:10px}
+.sky-nav label,#locate{width:41px;padding:0;color:var(--brass);position:relative}
+.sky-nav label svg{width:19px}
+#chronoSeek{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#chronoSeek::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.epoch,.rail,.moment-label{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+.epoch{bottom:94px;width:min(94vw,650px);text-shadow:0 2px 12px #000}
+.epoch-top,.access,#artifacts,.rail,#datesRail{display:flex;align-items:center;justify-content:center}
+.epoch-top{gap:14px;letter-spacing:.08em;color:var(--brass);font-size:12px}
+#focusDate{font:17px Georgia;letter-spacing:.16em}
+#era{border-left:1px solid #f3cb7b55;padding-left:14px}
+.epoch h2{font:500 clamp(21px,3.45vh,35px)/1.45 var(--serif);margin:7px 0 14px;letter-spacing:.09em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.access,#artifacts{gap:9px}
+.access button{white-space:nowrap;height:38px;border:1px solid #ffe1b94a;background:#101629b0;border-radius:30px;padding:0 14px;gap:7px;font-size:13px;letter-spacing:.04em}
+.access button:hover{background:#433444}
+.access img{width:23px;height:23px;border:1px solid #ffdcbf;object-fit:cover;transform:rotate(-7deg)}
+.access svg{color:var(--brass);width:17px}
+.access span{max-width:139px;overflow:hidden;text-overflow:ellipsis}
+#visit{background:#f3d6aa;color:#2e1c1a;padding:0 19px;font-weight:600}
+#visit:hover{background:#fff0d6}
+.moment-label{white-space:nowrap;transform:translate(-50%,-100%);display:flex;flex-direction:column;gap:10px;text-shadow:0 2px 8px #020512;font:16px Georgia;letter-spacing:.14em;color:#eee2cd;padding:10px}
+.moment-label.chosen{color:#ffdfab;font-size:20px}
+.moment-label:after{content:'';height:7px;width:7px;transform:rotate(45deg);border:1px solid currentColor;box-shadow:0 0 8px #ffce83}
+.moment-label.chosen:after,.moment-label:hover:after{background:currentColor}
+.rail{gap:8px;bottom:19px;width:min(57vw,760px)}
+#datesRail{flex:1;position:relative}
+#datesRail:before{content:"";position:absolute;inset:8px 0 auto;height:1px;background:linear-gradient(90deg,transparent,#c2a274a3 15%,#c2a274a3 85%,transparent)}
+#datesRail button{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;color:#b5b7c3;font:14px Georgia;letter-spacing:.05em;padding:5px 0;z-index:2}
+#datesRail button:before{content:"";width:6px;height:6px;transform:rotate(45deg);border:1px solid #dcc296;background:#17202d}
+#datesRail button[aria-current=true],#datesRail button:hover{color:#ffdea3}
+#datesRail button[aria-current=true]:before{background:#ffdea3;box-shadow:0 0 13px #ffb64d;transform:rotate(45deg) scale(1.48)}
+#earlier,#later{font:25px Georgia;width:34px;height:34px;border:1px solid #deb57455;border-radius:50%;color:var(--brass)}
+.sky-help{position:absolute;bottom:26px;left:28px;font-size:11px;color:#c6c8d3}
+.sky-help.next{left:auto;right:28px}
+#flyKeys{display:none}
+.attach{display:flex;gap:14px;align-items:center;margin-top:18px}
+.attach label{display:grid;gap:7px;min-width:0;color:var(--brass);font-size:12px}
+.attach input{width:100%;font-size:13px;color:var(--paper);color-scheme:dark}
+.attach input[type=date]{min-height:32px;padding:0 6px;background:#131425;border:1px solid var(--line);border-radius:6px}
+#mediaFile::file-selector-button{border-radius:6px;background:#493b36;color:#f9e3b8;border:1px solid var(--line);padding:6px;cursor:pointer}
+.capture-card{max-height:94dvh;overflow:auto}
+#attachment{min-width:0;flex:1}
+.media-source{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:7px;flex-wrap:wrap}
+#useCloud{font-size:12px;color:var(--paper);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#cloudURL{height:32px;min-width:0;border:1px solid var(--line);border-radius:6px;padding:0 8px;background:#131425}
+.capture-card #cloudHint{color:#cbbda9;font-size:12px;line-height:1.6;letter-spacing:0;margin:12px 0 0}
+#songProgress{display:block;width:100%;accent-color:var(--brass);margin:0 0 14px;cursor:pointer}
+#notes article{overflow-wrap:anywhere}
+.snapshot{width:100%;padding:0;cursor:zoom-in}
+.snapshot img{width:100%;max-height:39vh;object-fit:contain;margin-top:10px}
+#viewer{position:fixed;inset:0;z-index:80;background:#050811f2;display:grid;place-items:center;align-content:center;gap:12px}
+#fullPhoto{max-width:94vw;max-height:79dvh}
+#photoCaption{max-width:min(90vw,670px);max-height:10vh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px}
+#closeViewer{position:absolute;right:22px;top:15px;font-size:32px}
+@media(max-width:1180px){
+  .sky-help{display:none}.rail{width:min(90vw,680px)}
+}
+@media(max-height:690px){
+  .epoch{bottom:64px}.epoch h2{margin:3px 0 6px}.rail{bottom:7px}.star-header{top:14px}
+}
+@media(max-width:820px){
+  .star-header{left:15px;right:15px;top:16px}.sky-nav{gap:6px}
+  .portal-bar{bottom:18px;right:13px;left:auto;transform:none;gap:4px}
+  #portal,#present{padding:0 10px;font-size:12px;letter-spacing:.02em;gap:4px}
+  .portal-bar:before,.portal-bar:after{display:none}
+  #portal svg{width:18px}
+  .portal-bar:has(#present:not([hidden])) #portal span{font-size:0}
+  .portal-bar:has(#present:not([hidden])) #portal span:after{content:"时间穿梭";font-size:12px}
+  .sky-nav button,.sky-nav label{height:36px;font-size:12px;padding:0 11px}
+  .sky-nav label,#locate{width:36px;padding:0}
+  .rail{width:95vw;bottom:18px}
+  #datesRail button{font-size:12px;letter-spacing:.01em}
+  .epoch{bottom:79px}.epoch h2{font-size:20px}
+  .access{flex-direction:column;gap:14px}.access button{padding:0 10px;height:34px;font-size:12px}
+  #artifacts{max-width:98vw;flex-wrap:wrap;gap:5px}
+  #artifacts span{max-width:76px}
+  #flyKeys{position:absolute;top:18%;left:12px;right:12px;display:grid;grid-template-columns:44px 44px;justify-content:space-between;gap:6px}
+  #flyKeys button{touch-action:none;font-size:11px;line-height:32px;background:#0b152a99;border:1px solid #ffffff33;border-radius:16px}
+  #flyKeys button:active{color:var(--brass)}
+  .moment-label.chosen{font-size:15px}
+  .moment-label:not(.chosen){display:none}
+  #chronicle .brand-lockup{display:flex}
+}
+@media(max-width:820px) and (max-height:660px){
+  .epoch{bottom:59px}.access{flex-direction:row;gap:6px}
+  #artifacts button span,.moment-label{display:none}.rail{bottom:4px}.epoch h2{margin:2px 0}
+}
+@media(max-height:490px){
+  .epoch{bottom:42px}.epoch h2,#flyKeys,.sky-help,.moment-label,.epoch-top{display:none}
+  #datesRail button{gap:3px}.rail{bottom:0}
+  .access button{height:30px}.access{flex-direction:row}
+}
+#rememberSong{margin-top:10px;width:100%}

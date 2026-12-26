@@ -1,0 +1,22 @@
+[Unit]
+Description=TimeCabin
+After=network-online.target
+[Service]
+User=timecabin
+Group=timecabin
+WorkingDirectory=/opt/timecabin/current
+Environment=CABIN_ORIGIN=https://cabin.example.com
+Environment=CABIN_DATA_DIR=/var/lib/timecabin
+Environment=CABIN_SKIP_COMPANION=1
+EnvironmentFile=-/etc/timecabin.env
+ExecStart=/usr/bin/node server.cjs
+Restart=on-failure
+RestartSec=4
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/timecabin
+UMask=0077
+[Install]
+WantedBy=multi-user.target
